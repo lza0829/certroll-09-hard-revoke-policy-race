@@ -1,0 +1,12 @@
+services:
+  api:
+    build: ./backend
+    ports: ["12000:12000"]
+    environment:
+      CERTROLL_DB: /data/certroll.db
+    volumes:
+      - ./data:/data
+  web:
+    build: ./frontend
+    ports: ["7000:80"]
+    depends_on: [api]
